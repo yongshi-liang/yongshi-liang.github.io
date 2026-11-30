@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STRIDER — Yongshi Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Bebas+Neue&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the STRIDER case study as designed in Figma — dark, technical, orange accents
+   IDEA: keep the page tight; process photos and details open on demand
+   LAYOUT: fixed nav; Figma slices stacked; carousel, drawer and footer links overlaid by % position */
+:root{color-scheme:dark;--or:#f65009;--bg:#111}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:"Cormorant Garamond",Georgia,serif}
+.nav{position:fixed;inset:0 0 auto 0;height:64px;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(16px,calc((100vw - min(100vw,1920px))/2 + min(10.4vw,200px)));
+  background:rgba(17,17,17,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid rgba(246,80,9,.4)}
+.nav a{color:#f2f2f2;text-decoration:none}
+.logo{font-weight:600;font-size:20px;letter-spacing:.08em;word-spacing:.2em}
+.links{display:flex;gap:40px}
+.links a{font-weight:500;font-size:19px;letter-spacing:.04em;padding:10px 0;border-bottom:1.5px solid transparent}
+.links a.on{color:var(--or);border-bottom-color:var(--or)}
+.links a:hover{border-bottom-color:rgba(242,242,242,.6)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--or);outline-offset:4px}
+.page{max-width:1920px;margin:0 auto;padding-top:64px}
+.sheet{position:relative;container-type:inline-size;aspect-ratio:1920/23640}
+.sheet>img{display:block;width:100%;height:auto}
+.u{--u:calc(100cqw / 1920)}
+.hit{position:absolute;border-radius:2.16% / 5%;transition:background .25s ease}
+.hit:hover{background:rgba(255,255,255,.06)}
+.film{position:absolute;background:#000}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+.snd{position:absolute;right:calc(200 * 100cqw / 1920);bottom:calc(48 * 100cqw / 1920);border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(17,17,17,.6);color:#fff;font:500 max(12px,calc(18 * 100cqw / 1920)) Inter,sans-serif;padding:.6em 1.1em;cursor:pointer}
+.snd:hover{border-color:var(--or);color:var(--or)}
+
+/* process carousel */
+.car{position:absolute;--u:calc(100cqw / 1920)}
+.viewport{overflow:hidden;height:calc(640 * var(--u));border-radius:calc(16 * var(--u))}
+.track{display:flex;gap:calc(20 * var(--u));list-style:none;height:100%;transition:transform .6s cubic-bezier(.4,.1,.2,1)}
+.slide{flex:0 0 calc((100% - 20 * var(--u)) / 2);height:100%;border-radius:calc(16 * var(--u));overflow:hidden;background:#1c1c1c}
+.slide img{width:100%;height:100%;object-fit:cover;display:block}
+.ctrl{display:flex;align-items:center;gap:calc(16 * var(--u));margin-top:calc(28 * var(--u))}
+.arrow{width:calc(56 * var(--u));height:calc(56 * var(--u));min-width:32px;min-height:32px;border-radius:50%;border:1.5px solid var(--or);background:transparent;color:var(--or);
+  display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s}
+.arrow:hover{background:var(--or);color:#fff}
+.arrow svg{width:45%;height:45%}
+.count{font-family:"Bebas Neue",sans-serif;color:#eee;font-size:max(14px,calc(28 * var(--u)));letter-spacing:.04em;margin-left:calc(8 * var(--u))}
+.count b{color:var(--or);font-weight:400}
+.cap{font-family:Inter,sans-serif;color:rgba(255,255,255,.7);font-size:max(12px,calc(20 * var(--u)));margin-left:auto}
+.bar{flex:0 0 calc(240 * var(--u));height:2px;background:rgba(255,255,255,.15);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--or);transform-origin:left;transform:scaleX(0)}
+.car.play .bar i{animation:fill 4s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+
+/* details drawer */
+.drawer{position:absolute;border-radius:calc(16 * 100cqw / 1920);overflow:hidden;cursor:pointer;background:#111;--u:calc(100cqw / 1920)}
+.drawer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.drawer .closed{transition:transform .9s cubic-bezier(.5,0,.2,1),filter .9s}
+.drawer .opened{clip-path:inset(100% 0 0 0);transform:translateY(6%);transition:clip-path .9s cubic-bezier(.5,0,.2,1),transform .9s cubic-bezier(.5,0,.2,1)}
+.drawer.open .opened{clip-path:inset(0 0 0 0);transform:none}
+.drawer.open .closed{transform:translateY(-4%) scale(1.02);filter:brightness(.6)}
+.note{position:absolute;left:0;right:0;bottom:0;padding:calc(120 * var(--u)) calc(48 * var(--u)) calc(40 * var(--u));
+  background:linear-gradient(transparent,rgba(0,0,0,.78));font-family:Inter,sans-serif;color:#fff;font-size:max(13px,calc(24 * var(--u)));line-height:1.4;
+  opacity:0;transform:translateY(12px);transition:opacity .5s .35s,transform .5s .35s;pointer-events:none}
+.note span{display:block;max-width:calc(1000 * var(--u))}
+.drawer.open .note{opacity:1;transform:none}
+.pill{position:absolute;left:calc(40 * var(--u));top:calc(40 * var(--u));z-index:2;display:flex;align-items:center;gap:.6em;border:0;border-radius:999px;cursor:pointer;
+  padding:.7em 1.2em;background:var(--or);color:#fff;font-family:Inter,sans-serif;font-weight:500;font-size:max(12px,calc(20 * var(--u)));box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.pill svg{width:1em;height:1em;transition:transform .6s}
+.drawer.open .pill svg{transform:rotate(180deg)}
+.drawer:not(.open) .pill{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateY(-4px)}}
+@media(max-width:600px){.links{gap:20px}.logo{font-size:16px}.links a{font-size:16px}.cap{display:none}}
+@media (prefers-reduced-motion:reduce){.track,.drawer *,.hit{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html">YONGSHI LIANG</a>
+  <div class="links">
+    <a class="on" href="index.html" aria-current="page">Projects</a>
+    <a href="about.html">About me</a>
+  </div>
+</nav>
+<main class="page">
+  <div class="sheet">
+    <img src="strider-01.jpg" width="1920" height="2000" alt="STRIDER — a low-cost scout robot that reaches flood victims first. Robotics design, flood response, group project 03–06/2026.">
+    <img src="strider-02.jpg" width="1920" height="2000" alt="Discover: why the first hours of a flood decide who survives." loading="lazy">
+    <img src="strider-03.jpg" width="1920" height="2000" alt="Flood statistics and the key problems: secondary deaths, slow and dangerous rescue." loading="lazy">
+    <img src="strider-04.jpg" width="1920" height="2000" alt="Three stages of flood disaster management, the gap, the problem statement, and user profiles." loading="lazy">
+    <img src="strider-05.jpg" width="1920" height="2000" alt="User needs, the strategy, four objectives and two design principles." loading="lazy">
+    <img src="strider-06.jpg" width="1920" height="2000" alt="Concept diagram — robot body, supply kits and control app — and five functionalities." loading="lazy">
+    <img src="strider-07.jpg" width="1920" height="2000" alt="Storyboard of a STRIDER deployment, and the Develop section." loading="lazy">
+    <img src="strider-08.jpg" width="1920" height="2000" alt="Prototype iteration and the built robot." loading="lazy">
+    <img src="strider-09.jpg" width="1920" height="2000" alt="Deliver: the final render." loading="lazy">
+    <img src="strider-10.jpg" width="1920" height="2000" alt="Dimensions and details of the polycarbonate window." loading="lazy">
+    <img src="strider-11.jpg" width="1920" height="2000" alt="STRIDER in the field, and the robot control app." loading="lazy">
+    <img src="strider-12.jpg" width="1920" height="1640" alt="Control app interactions, team, and what's next." loading="lazy">
+    <div id="films"></div>
+
+    <section class="car" aria-roledescription="carousel" aria-label="Prototype iteration photos" style="left:10.4167%;width:79.1667%;top:60.1523%;height:3.1303%">
+      <div class="viewport">
+        <ul class="track">
+          <li class="slide"><img src="dev/dev-01.jpg" alt="Prototype process, photo 1 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-02.jpg" alt="Prototype process, photo 2 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-03.jpg" alt="Prototype process, photo 3 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-04.jpg" alt="Prototype process, photo 4 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-05.jpg" alt="Prototype process, photo 5 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-06.jpg" alt="Prototype process, photo 6 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-07.jpg" alt="Prototype process, photo 7 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-08.jpg" alt="Prototype process, photo 8 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-09.jpg" alt="Prototype process, photo 9 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-10.jpg" alt="Prototype process, photo 10 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-11.jpg" alt="Prototype process, photo 11 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-12.jpg" alt="Prototype process, photo 12 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-13.jpg" alt="Prototype process, photo 13 of 14" loading="lazy"></li>
+          <li class="slide"><img src="dev/dev-14.jpg" alt="Prototype process, photo 14 of 14" loading="lazy"></li>
+        </ul>
+      </div>
+      <div class="ctrl">
+        <button class="arrow prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="arrow next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <span class="count" aria-live="polite"><b>01–02</b> / 14</span>
+        <span class="bar" aria-hidden="true"><i></i></span>
+      </div>
+    </section>
+
+    <div class="drawer" style="left:10.4167%;width:79.1667%;top:80.7403%;height:3.6168%" role="button" tabindex="0" aria-pressed="false" aria-label="Open the supply drawer">
+      <img class="closed" src="dev/detail-closed.jpg" alt="Translucent polycarbonate window: semi-transparent, high-impact-resistant and waterproof, so victims can see what is inside." loading="lazy">
+      <img class="opened" src="dev/detail-open.jpg" alt="The supply drawer open: first-aid kit, drinking water and walkie-talkies." loading="lazy">
+      <span class="pill" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><em style="font-style:normal">Open the drawer</em></span>
+      <p class="note"><span>Front and rear drawers hold a first-aid kit, drinking water, food and a walkie-talkie — visible through the window so victims immediately understand what the robot is for.</span></p>
+    </div>
+
+    <a class="hit" href="about.html" aria-label="About me" style="left:10.4167%;width:38.5417%;top:97.9695%;height:1.3536%"></a>
+    <a class="hit" href="kidmode.html" aria-label="Next project: vivo KID MODE" style="left:51.0417%;width:38.5417%;top:97.9695%;height:1.3536%"></a>
+  </div>
+</main>
+<script>{
+  const H=23640;
+  // Videos under the cover, in Figma px
+  const pos=(x,y,w,h)=>`left:${x/19.2}%;width:${w/19.2}%;top:${y/H*100}%;height:${h/H*100}%`;
+  document.getElementById('films').innerHTML=
+    `<div class="film" style="${pos(0,1080,1920,1080)}"><video id="f1" src="v/strider-1.mp4" poster="v/strider-1.jpg" muted loop playsinline preload="metadata" aria-label="STRIDER teaser"></video>
+       <button class="snd" type="button" aria-label="Turn sound on">Sound off</button></div>
+     <div class="film" style="${pos(0,2225,1920,1080)}"><video src="v/strider-2.mp4" poster="v/strider-2.jpg" controls playsinline preload="none" aria-label="STRIDER project film"></video></div>`;
+  const f1=document.getElementById('f1'),snd=f1.nextElementSibling,f2=document.querySelector('.film video[controls]');
+  snd.onclick=()=>{f1.muted=!f1.muted;snd.textContent=f1.muted?'Sound off':'Sound on';snd.setAttribute('aria-label',f1.muted?'Turn sound on':'Turn sound off');if(!f1.muted){f2.pause();f1.play().catch(()=>{});}};
+  const parts=['v/strider-2.mp4'];let part=0;
+  f2.addEventListener('ended',()=>{if(part<parts.length-1){part++;f2.src=parts[part];f2.play().catch(()=>{});}else{part=0;f2.src=parts[0];}});
+  f2.addEventListener('play',()=>{f1.muted=true;snd.textContent='Sound off';});
+  new IntersectionObserver(es=>{for(const e of es){const v=e.target;if(v===f1){e.isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches?v.play().catch(()=>{}):v.pause();}else if(!e.isIntersecting)v.pause();}},{threshold:.25}).observe(f1);
+  new IntersectionObserver(es=>{if(!es[0].isIntersecting)f2.pause();}).observe(f2);
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // carousel
+  const car=document.querySelector('.car'),track=car.querySelector('.track'),slides=[...track.children];
+  const count=car.querySelector('.count b'),bar=car.querySelector('.bar i');
+  const n=slides.length,per=2,max=n-per;let i=0,timer=null,hover=false;
+  function go(k){i=(k+max+1)%(max+1);
+    const w=slides[0].getBoundingClientRect().width,g=parseFloat(getComputedStyle(track).columnGap)||0;
+    track.style.transform=`translateX(${-i*(w+g)}px)`;
+    count.textContent=String(i+1).padStart(2,'0')+'–'+String(i+2).padStart(2,'0');
+    restart();}
+  function restart(){clearTimeout(timer);car.classList.remove('play');void bar.offsetWidth;
+    if(reduce||hover||!visible)return;car.classList.add('play');timer=setTimeout(()=>go(i+1),4000);}
+  let visible=false;
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;restart();},{threshold:.3}).observe(car);
+  car.querySelector('.prev').onclick=()=>go(i-1);car.querySelector('.next').onclick=()=>go(i+1);
+  car.addEventListener('mouseenter',()=>{hover=true;restart();});car.addEventListener('mouseleave',()=>{hover=false;restart();});
+  car.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(i-1);if(e.key==='ArrowRight')go(i+1);});
+  let sx=null;track.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+  track.addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(i+(d<0?1:-1));sx=null;});
+  addEventListener('resize',()=>go(i));
+  go(0);
+
+  // drawer
+  const dr=document.querySelector('.drawer'),lab=dr.querySelector('.pill em');
+  const tog=()=>{const o=dr.classList.toggle('open');dr.setAttribute('aria-pressed',o);lab.textContent=o?'Close the drawer':'Open the drawer';
+    dr.setAttribute('aria-label',o?'Close the supply drawer':'Open the supply drawer');};
+  dr.addEventListener('click',tog);dr.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog();}});
+}</script>
+</body>
+</html>

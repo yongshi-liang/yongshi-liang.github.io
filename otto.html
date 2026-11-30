@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OTTO — Yongshi Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Tomorrow:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the OTTO case study exactly as designed in Figma
+   IDEA: a night sky that stays still while the story drifts past it
+   PICTURE: fixed sky (gradient, clouds, stars) behind transparent page slices
+   COLOUR and TYPE: OTTO's indigo night; nav in the site's cream paper + Cormorant Garamond
+   LAYOUT: fixed nav, fixed sky, content column up to 1920px; footer cards and video box linked */
+:root{color-scheme:dark;--paper:#f1e6cc;--ink:#3a2a1c}
+*{box-sizing:border-box;margin:0}
+body{background:#2f3269;font-family:"Cormorant Garamond",Georgia,serif}
+.sky{position:fixed;inset:0;z-index:0;background:#333b92 url(otto-bg.jpg) center top/cover no-repeat}
+.nav{position:fixed;inset:0 0 auto 0;height:64px;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(16px,calc((100vw - min(100vw,1920px))/2 + min(10.4vw,200px)));
+  background:rgba(22,24,80,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1.5px solid rgba(236,160,251,.35)}
+.nav a{color:#fbe6ff;text-decoration:none}
+.logo{font-weight:600;font-size:20px;letter-spacing:.08em;word-spacing:.2em}
+.links{display:flex;gap:40px}
+.links a{font-weight:500;font-size:19px;letter-spacing:.04em;padding:10px 0;border-bottom:1.5px solid transparent}
+.links a.on{color:#ffd43b;border-bottom-color:#ffd43b}
+.links a:hover{border-bottom-color:rgba(251,230,255,.6)}
+a:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+.page{position:relative;z-index:1;max-width:1920px;margin:0 auto;padding-top:64px}
+.sheet{position:relative;container-type:inline-size;aspect-ratio:1920/12417}
+.clip{position:absolute;overflow:hidden;border-radius:calc(24 * 100cqw / 1920);background:#1c1a38;cursor:pointer}
+.clip video{display:block;width:100%;height:100%;object-fit:cover}
+.clip::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 calc(4 * 100cqw / 1920) #6a54d2;pointer-events:none}
+.snd{position:absolute;z-index:1;right:6%;bottom:8%;width:clamp(26px,2.2cqw,40px);height:clamp(26px,2.2cqw,40px);border-radius:50%;border:0;padding:0;
+  background:rgba(22,24,80,.72);color:#fbe6ff;display:grid;place-items:center;cursor:pointer;opacity:.85;transition:opacity .2s}
+.snd svg{width:55%;height:55%}
+.clip:hover .snd{opacity:1}
+.snd .on{display:none}.clip.unmuted .snd .on{display:block}.clip.unmuted .snd .off{display:none}
+.sheet img{display:block;width:100%;height:auto}
+.hit{position:absolute;border-radius:3.8% / 8.75%;transition:background .25s ease}
+.hit:hover{background:rgba(255,255,255,.08)}
+.film{position:absolute;overflow:hidden;border-radius:calc(24 * 100cqw / 1920);background:#000}
+.film video{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:600px){.links{gap:20px}.logo{font-size:16px}.links a{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.hit{transition:none}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html">YONGSHI LIANG</a>
+  <div class="links">
+    <a class="on" href="index.html" aria-current="page">Projects</a>
+    <a href="about.html">About me</a>
+  </div>
+</nav>
+<main class="page">
+  <div class="sheet">
+    <img src="otto-01.png" width="2880" height="3000" alt="OTTO — a playful companion that keeps couples on opposite shifts close. Overview: the challenge, the solution and the outcome.">
+    <img src="otto-02.png" width="2880" height="3000" alt="Users and context, and the concept: meet Otto, a post-it with a personality." loading="lazy">
+    <img src="otto-03.png" width="2880" height="3000" alt="Interaction flow, from a note to a touch and back again." loading="lazy">
+    <img src="otto-04.png" width="2880" height="3000" alt="Special touches: four physical gestures, animated face and sound." loading="lazy">
+    <img src="otto-05.png" width="2880" height="3000" alt="The companion app and the project video." loading="lazy">
+    <img src="otto-06.png" width="2880" height="3000" alt="Build and prototyping: what is inside the box." loading="lazy">
+    <img src="otto-07.png" width="2880" height="626" alt="Team members, and what's next: About me and the next project, STRIDER." loading="lazy">
+    <div id="clips"></div>
+    <div class="film" style="left:10.4167%;width:79.1667%;top:74.4382%;height:6.8857%"><video src="v/otto-film.mp4" poster="v/otto-film.jpg" controls playsinline preload="none" aria-label="OTTO project film"></video></div>
+    <a class="hit" href="about.html" aria-label="About me"
+       style="left:10.4167%;width:38.5417%;top:96.1343%;height:2.5771%"></a>
+    <a class="hit" href="strider.html" aria-label="Next project: STRIDER"
+       style="left:51.0417%;width:38.5417%;top:96.1343%;height:2.5771%"></a>
+  </div>
+</main>
+<script>{
+  if('scrollRestoration' in history) history.scrollRestoration='manual'; scrollTo(0,0);
+  const H=12417;
+  const clips=[
+    ['touch-caress','Caressing Otto — affectionate',200,6088,359,227],
+    ['touch-shake','Shaking Otto — happy',587,6088,359,227],
+    ['touch-laydown','Laying Otto down — sad',974,6088,359,227],
+    ['touch-slam','Slamming Otto — angry',1361,6088,359,227],
+    ['receive-message','Otto receives a message and reads it aloud',200,6606,707,448],
+    ['receive-affectionate','Otto shows an affectionate reaction',200,7188,359,227],
+    ['receive-happy','Otto shows a happy reaction',587,7188,359,227],
+    ['receive-sad','Otto shows a sad reaction',974,7188,359,227],
+    ['receive-angry','Otto shows an angry reaction',1361,7188,359,227]
+  ];
+  const pct=(v,t)=>(v/t*100).toFixed(4)+'%';
+  const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>';
+  const host=document.getElementById('clips');
+  host.innerHTML=clips.map(([f,alt,x,y,w,h])=>
+    `<div class="clip" style="left:${pct(x,1920)};top:${pct(y,H)};width:${pct(w,1920)};height:${pct(h,H)}">
+      <video src="v/${f}.mp4" muted loop playsinline preload="metadata" aria-label="${alt}"></video>
+      <button class="snd" type="button" aria-label="Turn sound on" title="Sound">
+        <span class="off">${spk}<path d="m22 9-6 6M16 9l6 6"/></svg></span>
+        <span class="on">${spk}<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></span>
+      </button></div>`).join('');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io=new IntersectionObserver(es=>{for(const e of es){const v=e.target.querySelector('video');
+    if(e.isIntersecting&&!reduce){v.play().catch(()=>{});}else v.pause();}},{threshold:.25});
+  for(const c of host.querySelectorAll('.clip')){
+    io.observe(c);
+    const v=c.querySelector('video'),b=c.querySelector('.snd');
+    const toggle=()=>{v.muted=!v.muted;c.classList.toggle('unmuted',!v.muted);b.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');
+      if(!v.muted){for(const o of host.querySelectorAll('video'))if(o!==v){o.muted=true;o.parentElement.classList.remove('unmuted');}v.play().catch(()=>{});}};
+    c.addEventListener('click',toggle);
+  }
+  const film=document.querySelector('.film video');
+  film.addEventListener('play',()=>{for(const o of host.querySelectorAll('video')){o.muted=true;o.parentElement.classList.remove('unmuted');}});
+  new IntersectionObserver(es=>{if(!es[0].isIntersecting)film.pause();},{threshold:0}).observe(film);
+}</script>
+</body>
+</html>

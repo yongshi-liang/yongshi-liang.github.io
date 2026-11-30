@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vivo KID MODE — Yongshi Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: the project page as designed in Figma, shown 1:1
+   IDEA: one long printed case-study sheet under the gallery's paper nav bar
+   PICTURE: the KID MODE page itself
+   COLOUR and TYPE: page's own yellow; nav in cream paper + Cormorant Garamond
+   LAYOUT: fixed nav, page centred up to 1920px, footer cards linked */
+:root{color-scheme:light;--paper:#f1e6cc;--ink:#3a2a1c;--page:#fee8a3}
+*{box-sizing:border-box;margin:0}
+body{background:var(--page);font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.nav{position:fixed;inset:0 0 auto 0;height:64px;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(16px,calc((100vw - min(100vw,1920px))/2 + min(10.4vw,200px)));
+  background:rgba(255,248,235,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:3px solid #ffd96a}
+.nav a{color:#4a3424;text-decoration:none}
+.logo{font-weight:600;font-size:20px;letter-spacing:.08em;word-spacing:.2em}
+.links{display:flex;gap:40px}
+.links a{font-weight:500;font-size:19px;letter-spacing:.04em;padding:10px 0;border-bottom:1.5px solid transparent}
+.links a.on{color:#c98a00;border-bottom-color:#c98a00}
+.links a:hover{border-bottom-color:rgba(74,52,36,.5)}
+.links a:focus-visible,.logo:focus-visible,.hit:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.page{position:relative;max-width:1920px;margin:0 auto;padding-top:64px}
+.page img{display:block;width:100%;height:auto}
+.hit{position:absolute;border-radius:2.5% / 7.5%;transition:background .25s ease,transform .25s ease}
+.hit:hover{background:rgba(255,255,255,.18)}
+@media(max-width:600px){.links{gap:20px}.logo{font-size:16px}.links a{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.hit{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html">YONGSHI LIANG</a>
+  <div class="links">
+    <a class="on" href="index.html" aria-current="page">Projects</a>
+    <a href="about.html">About me</a>
+  </div>
+</nav>
+<main class="page" id="page">
+  <div id="sheet" style="position:relative;aspect-ratio:1920/27187">
+    <img src="kidmode-01.jpg" width="2473" height="2576" alt="vivo KID MODE 5.0 — redesigning vivo's children's app so parents trust it and kids love it. Overview of the project.">
+    <img src="kidmode-02.jpg" width="2473" height="2576" alt="Why it matters and the problem with version 4.0, with the business goal." loading="lazy">
+    <img src="kidmode-03.jpg" width="2473" height="2576" alt="User research: what parents focus on and why they are dissatisfied." loading="lazy">
+    <img src="kidmode-04.jpg" width="2473" height="2576" alt="Three parent personas and the key insight." loading="lazy">
+    <img src="kidmode-05.jpg" width="2473" height="2576" alt="User journey map and insights and needs." loading="lazy">
+    <img src="kidmode-06.jpg" width="2473" height="2576" alt="Positioning map and designing for little minds: colour, shape and holding." loading="lazy">
+    <img src="kidmode-07.jpg" width="2473" height="2576" alt="Design strategy, revamp strategy and product framework." loading="lazy">
+    <img src="kidmode-08.jpg" width="2473" height="2576" alt="Key design: the cognitive link — entry process and browsing content." loading="lazy">
+    <img src="kidmode-09.jpg" width="2473" height="2576" alt="Access to the parent centre and gentle guardianship reminders." loading="lazy">
+    <img src="kidmode-10.jpg" width="2473" height="2576" alt="Other protections, growth report and Early Growth content." loading="lazy">
+    <img src="kidmode-11.jpg" width="2473" height="2576" alt="Incentive and visual language: colours, dimensions and icons." loading="lazy">
+    <img src="kidmode-12.jpg" width="2473" height="2576" alt="Fun design: VV the elephant mascot, empty states and immersive scenes." loading="lazy">
+    <img src="kidmode-13.jpg" width="2473" height="2576" alt="Usability testing: method, SUS score of 80.93 and what users said." loading="lazy">
+    <img src="kidmode-14.jpg" width="2576" height="1593" alt="What's next: About me and the next project, OTTO." loading="lazy">
+    <a class="hit" href="about.html" aria-label="About me"
+       style="left:10.4167%;width:38.5417%;top:98.3080%;height:1.1770%"></a>
+    <a class="hit" href="otto.html" aria-label="Next project: OTTO"
+       style="left:51.0417%;width:38.5417%;top:98.3080%;height:1.1770%"></a>
+  </div>
+</main>
+<script>{ if('scrollRestoration' in history) history.scrollRestoration='manual'; scrollTo(0,0); }</script>
+</body>
+</html>

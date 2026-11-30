@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About me — Yongshi Liang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* About me, as designed in Figma: green painted wall, cream paper, paper-tag buttons */
+:root{color-scheme:light;--paper:#f1e6cc;--ink:#3a2a1c;--green:#23402e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--green);font-family:"Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.nav{position:fixed;inset:0 0 auto 0;height:64px;z-index:10;display:flex;align-items:center;justify-content:space-between;
+  padding:0 max(16px,calc((100vw - min(100vw,1920px))/2 + min(10.4vw,200px)));
+  background:rgba(241,230,204,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(58,42,28,.18)}
+.nav a{color:var(--ink);text-decoration:none}
+.logo{font-weight:600;font-size:20px;letter-spacing:.08em;word-spacing:.2em}
+.links{display:flex;gap:40px}
+.links a{font-weight:500;font-size:19px;letter-spacing:.04em;padding:10px 0;border-bottom:1.5px solid transparent}
+.links a.on{border-bottom-color:var(--ink)}
+.links a:hover{border-bottom-color:rgba(58,42,28,.5)}
+a:focus-visible{outline:2px solid var(--paper);outline-offset:4px}
+.nav a:focus-visible{outline-color:var(--ink)}
+.page{max-width:1920px;margin:0 auto;padding-top:64px;background:var(--paper)}
+.sheet{position:relative;aspect-ratio:1920/2201}
+.sheet img{display:block;width:100%;height:auto}
+.hit{position:absolute;transition:background .2s,box-shadow .2s}
+.tag:hover{background:rgba(255,255,255,.18);box-shadow:0 0 0 2px rgba(241,230,204,.6)}
+.mail:hover{background:rgba(241,230,204,.1)}
+@media(max-width:600px){.links{gap:20px}.logo{font-size:16px}.links a{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.hit{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="index.html">YONGSHI LIANG</a>
+  <div class="links">
+    <a href="kidmode.html">Projects</a>
+    <a class="on" href="about.html" aria-current="page">About me</a>
+  </div>
+</nav>
+<main class="page">
+  <div class="sheet">
+    <img src="about.jpg" width="1920" height="2201" alt="About me. Yongshi Liang, UX and interaction designer studying Digital and Interaction Design at Politecnico di Milano. Experience: UI designer at vivo Mobile Communication, 07/2021 to 07/2023, leading UX/UI for Kid Mode, Senior-Friendly System and iThemes. Education: Politecnico di Milano, 2025 to present; Bachelor of Engineering in Industrial Design, South China Agricultural University, 2017 to 2021. Skills: user research, user experience design, prototyping, interaction design, visual design, video editing. Tools: Figma, ProtoPie, Adobe Creative Suite, generative AI tools. Languages: Chinese and English.">
+    <a class="hit mail" href="mailto:yongshi.liang@mail.polimi.it" aria-label="Email yongshi.liang@mail.polimi.it" style="left:10.2083%;width:17.8125%;top:89.7319%;height:2.3626%"></a>
+    <!-- RESUME / LINKEDIN: add href when available -->
+    <a class="hit tag" href="index.html" aria-label="Back to the projects" style="left:61.4583%;width:19.2708%;top:89.3685%;height:3.0895%"></a>
+  </div>
+</main>
+</body>
+</html>
